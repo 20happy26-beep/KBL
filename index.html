@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KBL 기록실 — 한국프로농구 기록 아카이브</title>
+<meta name="description" content="KBL(한국프로농구) 1997시즌부터 2026-27시즌까지 — 연도별·라운드별 팀 순위와 개인 기록, 역대 챔피언결정전·우승 기록, 통산 기록.">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1428'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f59e0b'/%3E%3Cpath d='M13 32h38M32 13v38M18 19c8 6 8 20 0 26M46 19c-8 6-8 20 0 26' stroke='%230b1428' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home" aria-label="KBL 기록실 홈">
+      <span class="brand-ball" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="29" fill="#f59e0b"/><path d="M3 32h58M32 3v58M12 11c11 9 11 33 0 42M52 11c-11 9-11 33 0 42" stroke="#0b1428" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>KBL 기록실</strong>
+        <small>한국프로농구 기록 아카이브 · 1997 ~ 2026-27</small>
+      </span>
+    </a>
+    <div class="header-meta" id="headerMeta" aria-live="polite">기준일 불러오는 중…</div>
+  </div>
+  <nav class="tabs" id="mainTabs" role="tablist" aria-label="주요 메뉴">
+    <button class="tab is-active" role="tab" aria-selected="true" data-tab="home" id="tab-home">홈</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="season" id="tab-season">연도별 기록</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="round" id="tab-round">라운드별 기록</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="champ" id="tab-champ">우승 기록실</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="career" id="tab-career">통산 기록</button>
+  </nav>
+</header>
+
+<main id="main">
+  <div id="loadError" class="load-error" hidden>
+    <strong>데이터를 불러오지 못했습니다.</strong>
+    <p>이 사이트는 <code>data/*.json</code> 파일을 불러와 동작합니다. GitHub Pages 주소 또는 로컬 웹서버(<code>python3 -m http.server</code>)로 열어 주세요.</p>
+  </div>
+
+  <!-- ================= 홈 ================= -->
+  <section class="panel is-active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">KOREAN BASKETBALL LEAGUE ARCHIVE</p>
+        <h1>KBL의 모든 기록을<br>한 곳에서</h1>
+        <p class="hero-desc">1997년 프로농구 출범부터 2026-27시즌까지. 연도별·라운드별 순위, 역대 챔피언결정전과 우승 기록, 그리고 31개 시즌을 합친 통산 기록을 정리했습니다.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-goto="season">연도별 기록 보기</button>
+          <button class="btn" data-goto="champ">우승 기록실</button>
+          <button class="btn" data-goto="career">통산 기록</button>
+        </div>
+      </div>
+      <div class="hero-champ" id="heroChamp" aria-label="최근 챔피언결정전"></div>
+    </div>
+
+    <h2 class="section-title">숫자로 보는 KBL <span class="section-sub">한눈에 보는 대표 기록</span></h2>
+    <div class="stat-grid" id="homeStats"></div>
+
+    <div class="home-columns">
+      <div class="card">
+        <div class="card-head">
+          <h3>2026-27 지금 순위</h3>
+          <span class="card-sub" id="homeStandDate"></span>
+        </div>
+        <div class="mini-standings" id="homeStandings"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>2026-27 개인 기록 선두</h3>
+          <span class="card-sub">경기당 평균 기준</span>
+        </div>
+        <div class="mini-leaders" id="homeLeaders"></div>
+      </div>
+    </div>
+
+    <p class="footnote" id="homeFootnote"></p>
+  </section>
+
+  <!-- ================= 연도별 기록 ================= -->
+  <section class="panel" id="panel-season" role="tabpanel" aria-labelledby="tab-season">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">연도별 기록</h2>
+        <p class="panel-desc">시즌별 팀 순위표와 개인 기록 리더를 봅니다. 정규시즌 경기만 집계합니다.</p>
+      </div>
+      <div class="season-picker">
+        <label for="seasonSelect" class="sr-only">시즌 선택</label>
+        <button class="icon-btn" id="seasonPrev" aria-label="이전 시즌">‹</button>
+        <select id="seasonSelect" aria-label="시즌 선택"></select>
+        <button class="icon-btn" id="seasonNext" aria-label="다음 시즌">›</button>
+      </div>
+    </div>
+
+    <div class="season-banner" id="seasonBanner"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>팀 순위표</h3>
+        <span class="card-sub" id="standSub"></span>
+      </div>
+      <div class="table-wrap" id="standTableWrap"></div>
+      <p class="footnote" id="standNote"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head card-head-wrap">
+        <h3>개인 기록 리더 <span class="card-sub" id="leadersSub">TOP 10</span></h3>
+        <div class="control-row">
+          <div class="chips" id="leaderCats" role="tablist" aria-label="개인 기록 부문"></div>
+          <div class="seg" id="leaderMode" role="group" aria-label="합계와 평균 전환">
+            <button class="seg-btn is-active" data-mode="tot">합계</button>
+            <button class="seg-btn" data-mode="avg">평균</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap" id="leaderTableWrap"></div>
+      <p class="footnote" id="leaderNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= 라운드별 기록 ================= -->
+  <section class="panel" id="panel-round" role="tabpanel" aria-labelledby="tab-round">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">라운드별 기록</h2>
+        <p class="panel-desc">정규리그를 라운드 단위로 잘라 순위와 승률 흐름을 봅니다.</p>
+      </div>
+      <div class="season-picker">
+        <label for="roundSeasonSelect" class="sr-only">시즌 선택</label>
+        <select id="roundSeasonSelect" aria-label="시즌 선택"></select>
+      </div>
+    </div>
+
+    <div class="round-controls">
+      <div class="chips" id="roundChips" role="tablist" aria-label="라운드 선택"></div>
+      <p class="round-info" id="roundInfo"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 id="roundTableTitle">라운드 순위표</h3>
+        <span class="card-sub" id="roundTableSub"></span>
+      </div>
+      <div class="table-wrap" id="roundTableWrap"></div>
+      <p class="footnote" id="roundNote"></p>
+    </div>
+
+    <div class="chart-grid">
+      <div class="card">
+        <div class="card-head">
+          <h3 id="roundBarTitle">라운드 팀별 승률</h3>
+          <span class="card-sub">막대 길이 = 승률</span>
+        </div>
+        <div class="hbars" id="roundBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-head card-head-wrap">
+          <h3>팀별 라운드별 승률 추이</h3>
+          <div class="team-select-wrap">
+            <label for="trendTeamSelect" class="sr-only">팀 선택</label>
+            <select id="trendTeamSelect" aria-label="추이를 볼 팀 선택"></select>
+          </div>
+        </div>
+        <div class="linechart-wrap" id="roundTrend"></div>
+        <p class="footnote">표의 팀을 누르면 그 팀의 라운드별 승률 추이를 보여줍니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 우승 기록실 ================= -->
+  <section class="panel" id="panel-champ" role="tabpanel" aria-labelledby="tab-champ">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">우승 기록실</h2>
+        <p class="panel-desc">1997시즌부터 2025-26시즌까지, 29차례 챔피언결정전의 모든 기록.</p>
+      </div>
+    </div>
+
+    <div class="subtabs" id="champSubtabs" role="tablist" aria-label="우승 기록실 분류">
+      <button class="subtab is-active" data-sub="finals" role="tab" aria-selected="true">역대 챔프전</button>
+      <button class="subtab" data-sub="clubs" role="tab" aria-selected="false">구단별</button>
+      <button class="subtab" data-sub="coaches" role="tab" aria-selected="false">감독별</button>
+      <button class="subtab" data-sub="people" role="tab" aria-selected="false">선수·코치별</button>
+      <button class="subtab" data-sub="mvp" role="tab" aria-selected="false">파이널 MVP</button>
+    </div>
+
+    <div class="subpanel is-active" id="sub-finals"></div>
+    <div class="subpanel" id="sub-clubs"></div>
+    <div class="subpanel" id="sub-coaches"></div>
+    <div class="subpanel" id="sub-people"></div>
+    <div class="subpanel" id="sub-mvp"></div>
+  </section>
+
+  <!-- ================= 통산 기록 ================= -->
+  <section class="panel" id="panel-career" role="tabpanel" aria-labelledby="tab-career">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">통산 기록</h2>
+        <p class="panel-desc">31개 시즌 정규리그 기록을 선수별로 합쳤습니다. 선수 코드(<code>pcode</code>) 기준으로 동명이인을 구분합니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="career-controls">
+        <div class="chips" id="careerCats" role="tablist" aria-label="통산 기록 부문"></div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 2a8 8 0 105 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z" fill="currentColor"/></svg>
+          <input type="search" id="careerSearch" placeholder="선수명 또는 팀명 검색" aria-label="선수명 또는 팀명 검색" autocomplete="off">
+          <button class="search-clear" id="careerClear" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+      </div>
+      <div class="career-head-info" id="careerInfo"></div>
+      <div class="table-wrap" id="careerTableWrap"></div>
+      <p class="footnote" id="careerNote"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p><strong>KBL 기록실</strong> · 한국프로농구 공식 기록(경기 결과·시즌 기록) 기반 정적 웹사이트</p>
+    <p id="footerMeta"></p>
+    <p class="footer-small">우승 기록실의 챔피언결정전·MVP·감독·선수 기록은 KBL 기록북과 언론 보도·백과 자료를 교차 확인해 정리했습니다. 자세한 출처는 우승 기록실 하단에 있습니다.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
