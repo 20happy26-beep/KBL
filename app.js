@@ -378,11 +378,11 @@
       { label: "프로농구 시즌", v: seasons.length, u: "개 시즌", sub: "1997 ~ " + seasons[0].label + " · " + (seasons.length - 1) + "시즌 종료 + 1시즌 진행 중" },
       { label: "역대 최다 우승 구단", v: topClubs.map(function (c) { return c.short; }).join(" · "), u: "", raw: true, sub: "각 " + mostTitles + "회 (공동 1위)" },
       { label: "최다 우승 감독", v: topCoach.name, u: "", raw: true, sub: topCoach.titles + "회 · " + topCoach.titleSeasons[0].team + " 등" },
-      { label: "통산 득점 1위", v: fmt(topPts[4]), u: "점", num: true, sub: topPts[1] + " · " + fmt(topPts[3]) + "경기" },
-      { label: "통산 블록 1위", v: fmt(topBs[8]), u: "개", num: true, sub: topBs[1] + " · " + fmt(topBs[3]) + "경기" },
-      { label: "통산 더블더블 1위", v: fmt(ddTop[2]), u: "회", num: true, sub: ddTop[0] + " · 31개 시즌 직접 집계" },
-      { label: "통산 트리플더블 1위", v: fmt(tdTop[2]), u: "회", num: true, sub: tdTop[0] + " · 31개 시즌 직접 집계" },
-      { label: "최다 퇴장(5반칙) 1위", v: fmt(foTop[2]), u: "회", num: true, sub: foTop[0] + " · 파울 5개 퇴장 기준" }
+      { label: "통산 득점 1위", v: topPts[4], u: "점", num: true, sub: topPts[1] + " · " + fmt(topPts[3]) + "경기" },
+      { label: "통산 블록 1위", v: topBs[8], u: "개", num: true, sub: topBs[1] + " · " + fmt(topBs[3]) + "경기" },
+      { label: "통산 더블더블 1위", v: ddTop[2], u: "회", num: true, sub: ddTop[0] + " · 31개 시즌 직접 집계" },
+      { label: "통산 트리플더블 1위", v: tdTop[2], u: "회", num: true, sub: tdTop[0] + " · 31개 시즌 직접 집계" },
+      { label: "최다 퇴장(5반칙) 1위", v: foTop[2], u: "회", num: true, sub: foTop[0] + " · 파울 5개 퇴장 기준" }
     ];
     $("#homeStats").innerHTML = cards.map(function (c) {
       var val = c.num ? fmt(c.v) : esc(c.v);

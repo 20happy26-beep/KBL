@@ -48,21 +48,27 @@ kbl-records-site/
 
 ---
 
-## 3. GitHub Pages 배포 방법 (사용자 승인 후)
+## 3. GitHub Pages 배포
 
-> 이 폴더는 아직 어떤 저장소에도 올라가 있지 않습니다. 아래는 승인 후 실행할 절차입니다.
+- **저장소**: https://github.com/20happy26-beep/KBL (공개)
+- **라이브 주소**: https://20happy26-beep.github.io/KBL/
+- 배포 설정: `main` 브랜치 `/ (root)` → GitHub Pages (Deploy from a branch)
+- `main`에 push하면 1~2분 뒤 자동으로 사이트가 갱신됩니다.
 
-**방법 A — 새 저장소 만들기 (예: `kbl-records`)**
+<details>
+<summary>처음 배포할 때 실행한 절차 (참고)</summary>
+
+**방법 A — 새 저장소 만들기 (예: `KBL`)**
 
 ```bash
 # 사용자의 GitHub(@20happy26-beep)에 새 공개 저장소 생성
-gh repo create kbl-records --public --description "KBL 기록실 — 한국프로농구 기록 아카이브"
+gh repo create KBL --public --description "KBL 기록실 — 한국프로농구 기록 아카이브"
 
 cd /workspace/kbl-records-site
 git init -b main
 git add index.html styles.css app.js README.md data tools
 git commit -m "KBL 기록실: 연도별·라운드별·우승·통산 기록 사이트"
-git remote add origin https://github.com/20happy26-beep/kbl-records.git
+git remote add origin https://github.com/20happy26-beep/KBL.git
 git push -u origin main
 ```
 
@@ -70,7 +76,7 @@ git push -u origin main
 - Source: `Deploy from a branch`
 - Branch: `main` / `/ (root)` → Save
 
-1~2분 뒤 `https://20happy26-beep.github.io/kbl-records/` 에서 열립니다.
+1~2분 뒤 `https://20happy26-beep.github.io/KBL/` 에서 열립니다.
 
 **방법 B — 기존 `20happy26-beep.github.io` 저장소가 있다면**
 이 폴더의 파일을 그 저장소 루트(또는 `kbl-records/` 하위 폴더)에 복사해 push하면 됩니다. 상대 경로만 쓰므로 어느 경로든 바로 열립니다.
@@ -85,6 +91,8 @@ python3 -m http.server 8000
 (`index.html`을 파일로 직접 더블클릭하면 브라우저가 `fetch`를 막아 데이터가 안 보입니다. 반드시 웹서버로 열어 주세요.)
 
 **데이터 갱신**: 새 경기가 끝난 캐시로 `python3 tools/build_data.py`를 다시 돌리면 `data/*.json`이 새로 만들어집니다(기준일·기록이 자동 갱신). 원본 캐시 경로는 스크립트 `SRC` 상수입니다.
+
+</details>
 
 ---
 
